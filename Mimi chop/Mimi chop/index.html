@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mimi Chop – Électroménager & Ustensiles</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+
+        <div class="logo">
+            <img src="images/logo.png" alt="logo">
+            <span>Mimi <strong>Chop</strong></span>
+        </div>
+
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+            <button class="search-btn" onclick="rechercherProduit()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div id="suggestions" class="suggestions-box"></div>
+        </div>
+
+        <div class="header-icons">
+            <div class="cart" onclick="ouvrirPanier()">
+                <i class="fa-solid fa-cart-shopping"></i><span id="cart-count">0</span>
+            </div>
+
+            <div class="menu-toggle" onclick="toggleMenu()">
+                ☰
+            </div>
+        </div>
+
+    </header>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <nav class="side-menu" id="sideMenu">
+    <a href="index.html">Accueil</a>
+    <a href="boutique.html">Boutique</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <a href="livraison.html">Livraison</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+    <div class="hero-content">
+        <h1>Équipez votre maison avec style</h1>
+        <p>Les meilleurs appareils électroménagers et ustensiles à prix abordables au Bénin.</p>
+        <a href="boutique.html" class="btn-primary">Voir la boutique</a>
+    </div>
+    </section>
+
+    <!-- CATÉGORIES -->
+    <section class="categories">
+    <h2>Nos Catégories</h2>
+
+    <div class="category-grid">
+        <div class="category-card">
+        <img src="images/Electromeneger1.jpg">
+        <h3>Électroménager</h3>
+        <a href="boutique.html">Découvrir</a>
+        </div>
+
+        <div class="category-card">
+        <img src="images/ustensile.jpg">
+        <h3>Ustensiles de cuisine</h3>
+        <a href="boutique.html">Découvrir</a>
+        </div>
+    </div>
+    </section>
+
+    <!-- AVANTAGES -->
+    <section class="advantages">
+    <div>
+        <h3>🚚 Livraison rapide</h3>
+        <p>Livraison partout au Bénin</p>
+    </div>
+    <div>
+        <h3>💬 Commande facile</h3>
+        <p>Commande directe via WhatsApp</p>
+    </div>
+    <div>
+        <h3>💰 Meilleurs prix</h3>
+        <p>Qualité garantie au bon prix</p>
+    </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta">
+    <h2>Prêt à améliorer votre cuisine ?</h2>
+    <a href="boutique.html" class="btn-primary">Acheter maintenant</a>
+    </section>
+    <footer>
+        <div class="colonne">
+            <h4>Contact</h4>
+            <p>📍 Cotonou, Bénin</p>
+            <p>📞 +229 01 58 60 13 66</p>
+            <p>✉️ contact@mimichop.com</p>
+            <div class="reseaux">
+                <a href="https://www.facebook.com/share/1ArP1rwDXE/"><img src="images/facebook.jpeg" alt="Facebook"></a>
+                <a href="https://wa.me/22958601366"><img src="images/whatshapp.jpeg" alt="WhatsApp"></a>
+            </div>
+
+        </div>
+
+        <div class="bas-footer">
+            <p>&copy; 2026 Mimi Chop. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- OVERLAY PANIER -->
+    <div class="cart-overlay" id="cartOverlay" onclick="fermerPanier()"></div>
+
+    <!-- PANIER -->
+    <div class="cart-panel" id="cartPanel">
+        <h3>Mon Panier</h3>
+        <div id="cartItems"></div>
+        <button class="btn-danger" onclick="viderPanier()">Vider le panier</button>
+        <div class="cart-footer">
+            <p>Total : <strong id="cartTotal">0</strong> F</p>
+            <button class="btn-primary" onclick="ouvrirCheckout()">
+                Valider la commande
+            </button>
+        </div>
+    </div>
+    <!-- OVERLAY -->
+    <div id="checkoutOverlay" class="checkout-overlay"></div>
+
+    <!-- POPUP CHECKOUT -->
+    <div id="checkoutModal" class="checkout-modal">
+    <h2>Informations de livraison</h2>
+
+    <input type="text" id="clientNom" placeholder="Nom complet">
+    <input type="tel" id="clientTel" placeholder="Téléphone">
+    <input type="text" id="clientVille" placeholder="Ville">
+
+    <select id="modePaiement">
+        <option value="">Mode de paiement</option>
+        <option value="MTN MoMo">MTN MoMo</option>
+        <option value="Moov Money">Moov Money</option>
+    </select>
+
+    <button class="btn-primary" onclick="confirmerCommande()">
+        Confirmer la commande
+    </button>
+
+    <button class="btn-secondary" onclick="fermerCheckout()">
+        Annuler
+    </button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
